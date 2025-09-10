@@ -1,48 +1,114 @@
-# Unity MCP 测试项目
+# Unity Maze Escape Game
 
-这是一个集成了Unity MCP（Model Context Protocol）的测试项目，让您能够使用Claude、Cursor等AI助手直接与Unity编辑器交互。
+一个使用Unity开发的3D迷宫逃脱游戏，具有完整的游戏循环和可自定义的迷宫生成系统。
 
-## 项目设置
+## 🎮 游戏特性
 
-本项目已经预先配置了以下内容：
+### 核心功能
+- **迷宫生成系统**: 使用递归回溯算法生成随机迷宫
+- **第三人称控制**: WASD移动 + 鼠标视角控制
+- **实时参数调节**: 可调节迷宫大小、格子大小、墙壁高度等
+- **分数系统**: 记录最高分和关卡进度
+- **音效系统**: 背景音乐和音效
+- **UI系统**: 自适应屏幕大小的用户界面
 
-1. Unity MCP Bridge 包（从官方[justinpbarnett/unity-mcp](https://github.com/justinpbarnett/unity-mcp)安装）
-2. Unity C#开发规范（位于 `.cursor/rules/unity-development.md`）
-3. 基本的测试脚本（位于 `Assets/Scripts/TestMcpScript.cs`）
+### 技术特性
+- **Unity 2022.3.23f1** 开发
+- **C# 脚本** 架构
+- **TextMeshPro** UI文本渲染
+- **PlayerPrefs** 数据持久化
+- **MCP工具** 开发辅助
 
-## 使用方法
+## 🎯 游戏玩法
 
-1. 使用Unity编辑器打开本项目
-2. 确保MCP Bridge包已正确加载（如果出现问题，请通过Package Manager检查）
-3. 启动支持MCP的AI助手（如Claude Desktop或Cursor）
-4. 在AI助手中与Unity项目交互
+1. **开始游戏**: 从主菜单开始
+2. **调节参数**: 使用左侧面板调节迷宫参数
+3. **生成迷宫**: 点击"Generate Maze"生成新迷宫
+4. **寻找出口**: 在迷宫中寻找金色圆柱体出口
+5. **完成关卡**: 接触出口进入下一关
 
-## MCP工具功能
+## 🎛️ 控制说明
 
-通过MCP，AI助手可以：
+### 移动控制
+- **WASD**: 前后左右移动
+- **空格**: 跳跃
+- **Shift**: 奔跑
+- **鼠标**: 控制视角（需要按ESC锁定鼠标）
 
-- 管理场景和游戏对象
-- 创建、编辑、删除C#脚本
-- 查询和修改Unity编辑器状态
-- 执行菜单操作
-- 等等
+### UI控制
+- **ESC**: 切换鼠标锁定状态（UI模式 ↔ 游戏模式）
+- **Tab**: 隐藏/显示迷宫生成器面板
 
-## 配置说明
+## 🛠️ 迷宫生成器
 
-项目使用的MCP服务器配置位于：`~/.cursor/mcp.json`，已经配置为使用官方的Python MCP服务器：
+### 可调节参数
+- **Width**: 迷宫宽度 (5-30)
+- **Height**: 迷宫高度 (5-30)
+- **Cell Size**: 格子大小 (0.5-3.0) - 控制围墙宽度
+- **Wall Height**: 墙壁高度 (1-5)
+
+### 推荐设置
+- **适中难度**: 10x10, Cell Size: 1.0-1.5
+- **简单模式**: 8x8, Cell Size: 2.0
+- **困难模式**: 15x15, Cell Size: 1.0
+
+## 📁 项目结构
+
 ```
-{
-  "command": "uv",
-  "args": [
-    "run",
-    "--directory",
-    "/Users/handongyu/work/unity/justinpbarnett-unity-mcp/UnityMcpServer/src",
-    "server.py"
-  ]
-}
+Assets/
+├── Scripts/           # 游戏脚本
+│   ├── GameManager.cs      # 游戏管理器
+│   ├── PlayerController.cs # 玩家控制器
+│   ├── MazeGenerator.cs    # 迷宫生成器
+│   ├── MazeGeneratorUI.cs  # 迷宫生成器UI
+│   └── ...
+├── Scenes/            # 游戏场景
+│   ├── MainMenu.unity      # 主菜单
+│   └── GameScene.unity     # 游戏场景
+├── Materials/         # 材质文件
+└── TextMesh Pro/      # TextMeshPro资源
 ```
 
-## 参考资料
+## 🚀 运行要求
 
-- 详细的Unity MCP文档：[github.com/justinpbarnett/unity-mcp](https://github.com/justinpbarnett/unity-mcp)
-- Unity C#开发规范：查看项目中的 `.cursor/rules/unity-development.md` 
+- **Unity版本**: 2022.3.23f1 或更高
+- **平台**: Windows, macOS, Linux
+- **输入**: 键盘 + 鼠标
+
+## 🎨 开发工具
+
+- **Unity MCP**: 使用MCP工具进行开发
+- **Git版本控制**: 完整的版本管理
+- **C# 开发**: 遵循Unity最佳实践
+
+## 📝 开发日志
+
+### 已完成功能
+- ✅ 迷宫生成算法
+- ✅ 玩家控制系统
+- ✅ UI界面系统
+- ✅ 分数记录系统
+- ✅ 音效系统
+- ✅ 关卡进度系统
+- ✅ 迷宫生成器UI
+- ✅ 鼠标控制优化
+
+### 待开发功能
+- 🔄 NPC互动系统
+- 🔄 道具收集系统
+- 🔄 陷阱机关系统
+- 🔄 故事剧情系统
+
+## 🤝 贡献
+
+欢迎提交Issue和Pull Request来改进这个项目！
+
+## 📄 许可证
+
+MIT License - 详见LICENSE文件
+
+---
+
+**开发者**: handongyu  
+**开发时间**: 2024年9月  
+**Unity版本**: 2022.3.23f1
