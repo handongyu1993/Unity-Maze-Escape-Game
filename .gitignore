@@ -85,4 +85,5 @@ Thumbs.db
 # MCP specific
 .mcp.json
 .claude/
-.cursor/
+.cursor/*
+!.cursor/rules/
